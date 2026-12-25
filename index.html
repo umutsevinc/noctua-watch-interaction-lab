@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noctua · Watch interaction lab</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#f4efe5;--muted:#a19f96;--accent:#d9c49a}
+body{margin:0;min-height:100vh;background:#101313;color:var(--ink);font:500 15px/1.6 system-ui,sans-serif}
+main{width:min(1120px,100%);margin:auto;padding:clamp(24px,6vw,80px) 24px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent)}
+h1{font-size:clamp(38px,6vw,76px);line-height:.98;font-weight:450;letter-spacing:-.06em;margin:16px 0}
+.lede{max-width:60ch;color:var(--muted)}
+.lab{margin-top:42px;border:1px solid #ffffff1a;border-radius:26px;overflow:hidden;background:#171b1b;display:grid;grid-template-columns:1.55fr 1fr}
+.stage{display:grid;place-items:center;min-height:460px;position:relative;overflow:hidden;perspective:1000px;touch-action:pan-y;cursor:grab;background:radial-gradient(ellipse at 50% 45%,#3b4240,#171b1b 66%)}
+.stage:active{cursor:grabbing}.stage:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.instrument{width:min(74%,360px);aspect-ratio:1;position:relative;transform-style:preserve-3d;will-change:transform;transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg));filter:drop-shadow(0 26px 26px #0008)}
+.case{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 25deg,#f1e7d0,#595c58,#e2e4d8,#858c85,#e0d7b6,#535753,#f1e7d0);padding:4.7%;box-shadow:0 12px 0 #5c5b54,0 14px 0 #252724, inset 0 0 0 2px #fff5}
+.dial{--surface:#284f4b;position:relative;width:100%;height:100%;overflow:hidden;border:5px solid #212625;border-radius:50%;background:radial-gradient(ellipse at 35% 20%,#fff3,transparent 58%),var(--surface);transition:background-color .45s;box-shadow:inset 0 0 30px #0009}
+.dial svg{width:100%;height:100%;display:block;position:relative}.glint{position:absolute;inset:-25%;background:linear-gradient(115deg,transparent 37%,#fff2 46%,#fff6 49%,transparent 55%);transform:translateX(var(--glint,0%));pointer-events:none;mix-blend-mode:screen;opacity:.5}
+.side{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:12px}.side h2{font-size:27px;font-weight:500;line-height:1.2;margin:0}.side p{color:var(--muted);margin:0}.palette{display:flex;gap:11px;flex-wrap:wrap;margin:8px 0 18px}
+button{color:inherit;background:#262b2b;border:1px solid #ffffff24;border-radius:999px;padding:10px 18px;font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:hover{border-color:var(--accent)}.swatch{width:42px;height:42px;padding:0;background:var(--swatch);border:2px solid transparent}.swatch[aria-pressed=true]{border:2px solid #fff;box-shadow:0 0 0 3px #ffffff22}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ccc;font-size:12px;pointer-events:none}
+footer{margin-top:30px;color:var(--muted);font-size:13px}a{color:var(--accent);text-underline-offset:3px}
+@media(max-width:730px){.lab{grid-template-columns:1fr}.stage{min-height:320px}.side{border-top:1px solid #ffffff1a}.instrument{width:min(68%,280px)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Noctua Immersion / Interaction lab 01</div>
+<h1>Chromatic instrument</h1>
+<p class="lede">A small, asset-free interaction study: drag to tilt the instrument and switch between three finishes. The design is intentionally generic.</p>
+<div class="lab"><div class="stage" tabindex="0" role="group" aria-label="Interactive dial. Use arrow keys to tilt, Escape to reset.">
+<div class="instrument"><div class="case"><div class="dial"><svg viewBox="0 0 300 300" role="img" aria-label="An original geometric instrument dial"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5dd"/><stop offset="1" stop-color="#999c92"/></linearGradient></defs>
+<circle cx="150" cy="150" r="130" fill="none" stroke="#fff4" stroke-width="1"/><circle cx="150" cy="150" r="110" fill="none" stroke="#fff2"/><g id="ticks" fill="#ece7d9"></g>
+<text x="150" y="106" text-anchor="middle" fill="#f3e7d2" font-size="9" letter-spacing="3">NOCTUA</text>
+<text x="150" y="196" text-anchor="middle" fill="#fff9" font-size="7" letter-spacing="2">INTERACTION LAB</text>
+<g stroke="url(#metal)" stroke-linecap="round"><path d="M150 154L112 91" stroke-width="7"/><path d="M148 152L223 103" stroke-width="5"/></g>
+<path d="M150 140V246" stroke="#d3a979" stroke-width="2"/><circle cx="150" cy="150" r="7" fill="url(#metal)"/><circle cx="150" cy="150" r="3" fill="#222"/></svg><div class="glint"></div></div></div></div><div class="hint">Drag horizontally · keyboard arrow keys</div></div>
+<section class="side" aria-label="Finish controls"><div class="eyebrow">01 / Material interaction</div><h2 id="finish-name">Juniper</h2><p>Choose an original colour finish. Motion is limited to the visible stage, and reduced-motion preferences are respected.</p><div class="palette" aria-label="Dial finish">
+<button class="swatch" aria-label="Juniper green" aria-pressed="true" data-color="#284f4b" data-name="Juniper" style="--swatch:#284f4b"></button>
+<button class="swatch" aria-label="Slate blue" aria-pressed="false" data-color="#34445a" data-name="Slate" style="--swatch:#34445a"></button>
+<button class="swatch" aria-label="Copper brown" aria-pressed="false" data-color="#774a38" data-name="Copper" style="--swatch:#774a38"></button></div><div class="actions"><button id="reset">Reset rotation</button></div></section></div>
+<footer>Original study by Noctua Immersion. For context, see the <a href="https://noctua.software/work/rolex" target="_blank" rel="noopener">independent Rolex Day-Date concept case study</a> and <a href="https://explore.noctua.software/rolex/" target="_blank" rel="noopener">public interactive experience</a>. Not commissioned, endorsed or affiliated with Rolex. No original project code, brand imagery or model assets are included.</footer></main>
+<script>
+const stage=document.querySelector('.stage'), dial=document.querySelector('.dial'), instrument=document.querySelector('.instrument'), ticks=document.querySelector('#ticks'), name=document.querySelector('#finish-name');
+for(let i=0;i<60;i++){const mark=document.createElementNS('http://www.w3.org/2000/svg','rect');const major=i%5===0;mark.setAttribute('x',major?'148':'149.5');mark.setAttribute('y','22');mark.setAttribute('width',major?'4':'1');mark.setAttribute('height',major?'15':'5');mark.setAttribute('rx','1');mark.setAttribute('opacity',major?'0.92':'0.5');mark.setAttribute('transform','rotate('+(i*6)+' 150 150)');ticks.append(mark)}
+let x=0,y=0,tx=0,ty=0,raf=0,drag=null,visible=true;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),clamp=(n,max)=>Math.max(-max,Math.min(max,n));
+function paint(){instrument.style.setProperty('--x',x.toFixed(2)+'deg');instrument.style.setProperty('--y',y.toFixed(2)+'deg');dial.style.setProperty('--glint',(y/45*24).toFixed(2)+'%')}
+function tick(){raf=0;if(!visible||document.hidden)return;let smooth=reduce.matches?1:.17;x+=(tx-x)*smooth;y+=(ty-y)*smooth;paint();if(Math.abs(tx-x)+Math.abs(ty-y)>.05)raf=requestAnimationFrame(tick)}
+function schedule(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(tick)}
+function reset(){tx=ty=0;schedule()}
+stage.addEventListener('pointerdown',e=>{if(!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,tx,ty};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;ty=clamp(drag.ty+(e.clientX-drag.x)*.22,55);tx=clamp(drag.tx-(e.clientY-drag.y)*.18,30);schedule()});
+function finish(e){if(drag&&e.pointerId===drag.id){drag=null;if(stage.hasPointerCapture(e.pointerId))stage.releasePointerCapture(e.pointerId)}}
+stage.addEventListener('pointerup',finish);stage.addEventListener('pointercancel',finish);stage.addEventListener('lostpointercapture',()=>drag=null);
+stage.addEventListener('keydown',e=>{switch(e.key){case'ArrowLeft':ty=clamp(ty-9,55);break;case'ArrowRight':ty=clamp(ty+9,55);break;case'ArrowUp':tx=clamp(tx+7,30);break;case'ArrowDown':tx=clamp(tx-7,30);break;case'Escape':reset();break;default:return}e.preventDefault();schedule()});
+document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));dial.style.setProperty('--surface',button.dataset.color);name.textContent=button.dataset.name}));
+document.querySelector('#reset').addEventListener('click',reset);
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible){cancelAnimationFrame(raf);raf=0}else schedule()}).observe(stage);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else schedule()});
+reduce.addEventListener?.('change',schedule);paint();
+</script></body></html>
