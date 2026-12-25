@@ -9,7 +9,9 @@ A compact, original, asset-free technical companion to Noctua Immersion's indepe
 
 ## Run locally
 
-Download `index.html` and open it directly in any modern browser; no package installation, backend, dependencies, fonts, or external assets are needed.
+Download [`index.html`](index.html) (Chromatic instrument, two-axis tilt) or [`material-switching.html`](material-switching.html) (Material switching, horizontal tilt and CodePen-ready example) and open it directly in any modern browser; no package installation, backend, dependencies, fonts, or external assets are needed.
+
+For CodePen, copy the latter file's body markup, style contents and script contents into the HTML, CSS and JS panels respectively.
 
 ## What this study demonstrates
 
